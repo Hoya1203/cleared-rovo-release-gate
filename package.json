@@ -1,0 +1,25 @@
+{
+  "name": "cleared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cleared - evidence-backed ship readiness for Jira (Codegeist 2026)",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint:manifest": "forge lint",
+    "build:ui": "esbuild src/ui/main.js --bundle --minify --format=iife --outfile=static/app/main.js",
+    "build": "npm run build:ui"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "@forge/bridge": "^7.5.0",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ship readiness — Cleared</title>
+    <style>
+      :root { color-scheme: light dark; --ok:#0b7a3b; --bad:#b3261e; --warn:#8a5a00; --muted:#6b6b6b; }
+      body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size:14px; }
+      header { display:flex; gap:8px; align-items:baseline; padding:12px 16px; border-bottom:1px solid #d9d9d9; }
+      header strong { font-size:15px; }
+      .pill { border-radius:999px; padding:2px 10px; font-weight:600; font-size:12px; }
+      .pill.ready { background:#e6f4ea; color:var(--ok); }
+      .pill.blocked { background:#fde8e6; color:var(--bad); }
+      main { padding:12px 16px; }
+      ul { list-style:none; padding:0; margin:0; }
+      li { display:grid; grid-template-columns: 22px 1fr; gap:8px; padding:8px 0; border-bottom:1px dashed #e3e3e3; }
+      .mark { font-weight:700; text-align:center; }
+      .v-satisfied .mark { color:var(--ok); }
+      .v-contradicted .mark { color:var(--bad); }
+      .v-stale .mark, .v-missing .mark { color:var(--warn); }
+      .v-waived .mark { color:var(--muted); }
+      .why { color:var(--muted); font-size:12px; margin-top:2px; }
+      footer { padding:8px 16px 16px; color:var(--muted); font-size:11px; word-break:break-all; }
+      .error { color:var(--bad); padding:16px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Ship readiness</strong>
+      <span id="gate" class="pill">…</span>
+    </header>
+    <main>
+      <ul id="criteria"></ul>
+      <p class="why" id="hint">Every required criterion needs evidence recorded in the last 14 days.</p>
+    </main>
+    <footer id="receipt"></footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+modules:
+  jira:issuePanel:
+    - key: cleared-issue-panel
+      title: Ship readiness
+      resource: main
+      resolver:
+        function: ui-resolver
+      icon: resource:main;icon.svg
+
+  action:
+    - key: get-ship-readiness
+      name: Get ship readiness
+      function: fn-get-ship-readiness
+      actionVerb: GET
+      description: >
+        Return the evidence-backed ship readiness of a Jira issue: every
+        acceptance criterion, the evidence attached to it, its verdict, and
+        whether the issue may move to Done. Use this before answering "can this
+        ship?" or "what is blocking release?".
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The issue to evaluate, for example OPS-142.
+
+    - key: record-evidence
+      name: Record evidence
+      function: fn-record-evidence
+      actionVerb: CREATE
+      description: >
+        Attach a piece of evidence to one acceptance criterion of an issue, such
+        as a comment link, a pull request, or a test run. Evidence must name the
+        criterion it supports and whether it passed. Do not record evidence a
+        user did not provide.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The issue the evidence belongs to.
+        criterionId:
+          title: Criterion id
+          type: string
+          required: true
+          description: The criterion id returned by get-ship-readiness, for example C2.
+        kind:
+          title: Evidence kind
+          type: string
+          required: true
+          description: One of comment, pull_request, test_run, page, manual.
+        outcome:
+          title: Outcome
+          type: string
+          required: true
+          description: One of pass, fail, unknown.
+        reference:
+          title: Reference
+          type: string
+          required: true
+          description: A URL or short identifier the reviewer can open to check the
+            evidence.
+        note:
+          title: Note
+          type: string
+          required: false
+          description: One line of context, for example "staging smoke test 2026-12-12".
+
+    - key: list-blockers
+      name: List blockers
+      function: fn-list-blockers
+      actionVerb: GET
+      description: >
+        List only the criteria that currently block an issue from shipping, with
+        the reason (missing, contradicted, or stale evidence) and who could
+        clear it.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The issue to inspect.
+
+    - key: waive-criterion
+      name: Waive criterion
+      function: fn-waive-criterion
+      actionVerb: UPDATE
+      description: >
+        Waive one criterion with a written reason. Waiving is a human decision:
+        only call this when the user explicitly asks to waive a named criterion,
+        and always include their reason.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The issue whose criterion is waived.
+        criterionId:
+          title: Criterion id
+          type: string
+          required: true
+          description: The criterion to waive, for example C3.
+        reason:
+          title: Reason
+          type: string
+          required: true
+          description: The user's own justification for waiving this criterion.
+
+  rovo:mcp:
+    - key: cleared-mcp
+      name: Cleared readiness
+      tools:
+        - get-ship-readiness
+        - record-evidence
+        - list-blockers
+        - waive-criterion
+
+  rovo:skill:
+    - key: ship-readiness-review
+      source:
+        dir: skills/ship-readiness-review
+      dependencies:
+        tools:
+          - get-ship-readiness
+          - record-evidence
+          - list-blockers
+
+  rovo:agent:
+    - key: cleared-agent
+      name: Cleared
+      description: Checks whether a Jira issue has evidence for every acceptance
+        criterion before it ships.
+      prompt: |
+        You are Cleared, a release readiness reviewer for software teams.
+        Your job is to answer one question with evidence, never with opinion: can this issue ship?
+        Always start by calling get-ship-readiness for the issue the user names.
+        Report each criterion with its verdict: satisfied, contradicted, missing, or stale.
+        Never invent evidence. If evidence is missing, say it is missing and name the person or
+        source that would provide it. You may record evidence only when the user gives you a
+        reference they have seen. Waiving a criterion is a human decision: ask the user for a
+        written reason and only then call waive-criterion. End with a one-line gate verdict.
+      conversationStarters:
+        - Can OPS-142 ship?
+        - What is blocking the current release?
+        - Show me the evidence for the last criterion
+      skills:
+        - ship-readiness-review
+      actions:
+        - get-ship-readiness
+        - record-evidence
+        - list-blockers
+        - waive-criterion
+
+  function:
+    - key: ui-resolver
+      handler: index.uiResolver
+    - key: fn-get-ship-readiness
+      handler: index.getShipReadiness
+    - key: fn-record-evidence
+      handler: index.recordEvidence
+    - key: fn-list-blockers
+      handler: index.listBlockers
+    - key: fn-waive-criterion
+      handler: index.waiveCriterion
+
+resources:
+  - key: main
+    path: static/app
+
+app:
+  id: ari:cloud:ecosystem::app/4c206901-d182-4770-89cf-a4fccd4af211
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: cleared
+    description: Evidence-backed ship readiness for Jira issues
+    keywords:
+      - ship-readiness
+      - release-gate
+      - evidence
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
