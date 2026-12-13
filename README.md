@@ -1,3 +1,23 @@
+# Cleared — no issue ships on a guess
+
+**Codegeist 2026 · Atlassian Forge for Jira.** Cleared turns "is it done?" into a decision you can audit. It reads the acceptance criteria from a Jira issue, records evidence for each criterion, and answers one question deterministically: **can this ship?**
+
+- **Gate, not a summary** — every criterion is `satisfied`, `contradicted`, `stale`, `missing` or `waived`; the issue is `READY` only when no required criterion is blocking.
+- **Evidence over opinion** — each criterion needs a reference a reviewer can open (test run, PR, page, manual check). No evidence, no pass.
+- **Tamper-evident receipts** — every verdict is appended to a SHA-256 hash chain, so a later edit shows up as `chain broken`.
+- **Same tools in Jira and in Rovo** — the issue panel, the `Cleared` Rovo agent and the MCP tools (`get-ship-readiness`, `record-evidence`, `list-blockers`, `waive-criterion`) all call one pure engine in `src/core/`.
+- **Humans decide** — waiving a criterion requires a written reason; the app never flips a Jira status by itself.
+
+Verified live on a Jira site (issue `PLAT-33510`): Rovo answered `BLOCKED`, evidence was recorded through the agent (with a human confirmation card), and the panel turned `READY` with `receipt #8 · chain verified`. Captures and the exact steps: [`docs/DEMO-CAPTURES.md`](docs/DEMO-CAPTURES.md). Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Install link for judges: [`docs/INSTALL-LINK.md`](docs/INSTALL-LINK.md).
+
+```sh
+npm test          # 11 unit tests on the pure gate/receipt engine
+npm run build:ui  # panel UI bundle -> static/app/main.js
+forge deploy -e production
+```
+
+---
+
 # Codegeist 2026 — Cleared (작업 폴더)
 
 > 대회: **Codegeist 2026: Build with context. Ship with confidence.** (Atlassian, Devpost)
