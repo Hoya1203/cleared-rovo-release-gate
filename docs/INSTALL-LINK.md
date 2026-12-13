@@ -1,3 +1,16 @@
+# Install Cleared (for judges)
+
+Codegeist 2026 submission · Atlassian Forge app for Jira + Rovo.
+
+1. Open the install link below (it points at the latest production deployment, **v2.3.0**). Sharing is on, so any Jira Cloud site can install it; the app requests Jira only.
+2. Open any Jira issue → **Apps → Ship readiness**.
+3. Put `Acceptance criteria` in the issue description as a heading with bullet items; the panel lists each criterion as `missing` until evidence is recorded.
+4. With Rovo enabled, ask the **Cleared** agent "Can OPS-142 ship?" — same verdict, plus a receipt hash. Recording evidence raises a confirmation card, and a human has to approve it.
+
+The same link is attached to the Devpost submission under "Additional info" (the form's link box is limited to 255 characters, which is why it also lives here).
+
+---
+
 # Cleared — 설치(공유) 링크 / 배포 상태
 
 업데이트: 2026-12-13 23:50 KST

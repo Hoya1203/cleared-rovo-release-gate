@@ -42,7 +42,7 @@ forge deploy -e production
 | 데모 사이트 패널 동작 확인 | ✅ `one-atlas-clfa.atlassian.net` `PLAT-33510` → BLOCKED · missing ×3 · receipt chain verified |
 | **Rovo 에이전트 실동작** | ✅ `Cleared` 선택 → "Can PLAT-33510 ship?" **BLOCKED** → 증거 기록(확인 카드 승인) → **READY** · `docs/DEMO-CAPTURES.md` · `docs/screenshots/demo-0*.png` 6장 |
 | **공개 저장소** | ✅ **https://github.com/Hoya1203/cleared-rovo-release-gate** (Public, `main`) |
-| 영상 · Devpost 제출 | ⛔ 남음 (영상 촬영 → YouTube 공개 → Devpost 최종 제출) |
+| **영상 · Devpost 제출** | ✅ 2026-12-14 04:14 KST — YouTube 공개 업로드 https://youtu.be/uvKe-QKZaEk · Devpost 제출 https://devpost.com/software/cleared-vqeb5r (Apps for Software Teams · Best Agents) |
 
 ## 로컬에서 지금 되는 것
 ```sh
@@ -60,9 +60,9 @@ forge deploy -e production
 2. ✅ Rovo 시나리오 검증 완료 (2026-12-14 00:07): `Cleared` 에이전트로 BLOCKED → 증거 기록(C1·C2·C3) → READY → `receipt #8 · chain verified`
    - 증거 기록은 Rovo 채팅 경로로만 가능(패널은 읽기 전용). Rovo가 `record-evidence` 전에 **확인 카드**를 띄우므로 영상에서 "사람 승인" 장면으로 쓴다. 자세한 절차·기록값은 `docs/DEMO-CAPTURES.md`.
    - 패널에 직접 기록 버튼을 넣으려면 `forge deploy`가 필요하고 그때 설치 링크가 바뀐다 → 영상 촬영 후, 또는 새 링크를 감수할 때만.
-3. 영상 5분 이내 촬영·YouTube 공개 업로드
-4. Devpost 제출 (카테고리: Apps for Software Teams / 보너스: Agents + MCP) + 설치 링크 첨부
-5. 다시 배포하면 콘솔에서 **Generate new link**로 설치 링크를 갱신할 것
+3. ✅ 영상 2:04 촬영·YouTube **공개(Public)** 업로드 완료 (2026-12-14) — https://youtu.be/uvKe-QKZaEk
+4. ✅ Devpost 제출 완료 (2026-12-14 04:14 KST) — https://devpost.com/software/cleared-vqeb5r (카테고리 Apps for Software Teams / 보너스 Best Agents + MCP 모듈 설명). 설치 링크는 Additional info 칸에 첨부, Try it out 칸은 255자 제한 때문에 저장소 문서 링크로 대체
+5. ⚠️ 다시 배포하면 콘솔에서 **Generate new link**로 설치 링크를 갱신하고 Devpost도 수정할 것 (마감 2026-12-23 05:00 KST까지 수정 가능)
 
 ## 폴더 구조
 ```
