@@ -20,7 +20,9 @@
 | **forge login / lint / deploy / install** | ✅ 로그인 · lint 무결 · production **2.3.0** 배포 · 데모 사이트 설치 |
 | 설치(공유) 링크 | ✅ **`docs/INSTALL-LINK.md`** (Sharing with anyone) |
 | 데모 사이트 패널 동작 확인 | ✅ `one-atlas-clfa.atlassian.net` `PLAT-33510` → BLOCKED · missing ×3 · receipt chain verified |
-| 공개 저장소·영상 | ⛔ 아직 (영상 촬영·Devpost 제출 남음) |
+| **Rovo 에이전트 실동작** | ✅ `Cleared` 선택 → "Can PLAT-33510 ship?" **BLOCKED** → 증거 기록(확인 카드 승인) → **READY** · `docs/DEMO-CAPTURES.md` · `docs/screenshots/demo-0*.png` 6장 |
+| **공개 저장소** | ✅ **https://github.com/Hoya1203/cleared-rovo-release-gate** (Public, `main`) |
+| 영상 · Devpost 제출 | ⛔ 남음 (영상 촬영 → YouTube 공개 → Devpost 최종 제출) |
 
 ## 로컬에서 지금 되는 것
 ```sh
@@ -35,8 +37,9 @@ forge deploy -e production
 
 ## 다음 순서
 1. ✅ 앱 등록·배포·데모 사이트 설치 (2026-12-13 완료, `docs/INSTALL-LINK.md`)
-2. 데모 사이트 `PLAT-33510`에서 남은 시나리오: 증거 기록(record-evidence) → pass 증거 → READY → 면제(waive) 흐름
-   - 참고: 패널은 지금 읽기 전용이다. 증거 기록·면제는 Rovo 에이전트/액션 경로로만 가능하므로, 영상에서 Rovo가 켜진 사이트가 필요하거나 패널에 기록 UI를 추가해야 한다.
+2. ✅ Rovo 시나리오 검증 완료 (2026-12-14 00:07): `Cleared` 에이전트로 BLOCKED → 증거 기록(C1·C2·C3) → READY → `receipt #8 · chain verified`
+   - 증거 기록은 Rovo 채팅 경로로만 가능(패널은 읽기 전용). Rovo가 `record-evidence` 전에 **확인 카드**를 띄우므로 영상에서 "사람 승인" 장면으로 쓴다. 자세한 절차·기록값은 `docs/DEMO-CAPTURES.md`.
+   - 패널에 직접 기록 버튼을 넣으려면 `forge deploy`가 필요하고 그때 설치 링크가 바뀐다 → 영상 촬영 후, 또는 새 링크를 감수할 때만.
 3. 영상 5분 이내 촬영·YouTube 공개 업로드
 4. Devpost 제출 (카테고리: Apps for Software Teams / 보너스: Agents + MCP) + 설치 링크 첨부
 5. 다시 배포하면 콘솔에서 **Generate new link**로 설치 링크를 갱신할 것
